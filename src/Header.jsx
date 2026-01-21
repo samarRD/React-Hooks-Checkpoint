@@ -1,49 +1,61 @@
-import Container from "react-bootstrap/Container";
-import Form from "react-bootstrap/Form";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
-import Button from "react-bootstrap/Button";
+import React from "react";
+import { Link } from "react-router-dom";
 
-const Header = ({ setSearch, setRating }) => {
+const Header = ({ setSearch, rating, setRating }) => {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
-      <Container fluid>
-        <Navbar.Brand href="#">Movies</Navbar.Brand>
-        <Navbar.Toggle aria-controls="navbarScroll" />
+    <nav
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "10px 20px",
+        backgroundColor: "#333",
+        color: "#fff",
+      }}
+    >
+      {/* Logo ou titre */}
+      <div>
+        <Link
+          to="/"
+          style={{ color: "#fff", textDecoration: "none", fontSize: "20px" }}
+        >
+          MovieApp
+        </Link>
+      </div>
 
-        <Navbar.Collapse id="navbarScroll">
-          <Nav className="me-auto my-2 my-lg-0" navbarScroll>
-            <Nav.Link href="#action1">Home</Nav.Link>
-          </Nav>
+      {/* Liens de navigation */}
+      <div style={{ display: "flex", gap: "15px" }}>
+        <Link to="/" style={{ color: "#fff", textDecoration: "none" }}>
+          Accueil
+        </Link>
+        {/* Tu peux ajouter d'autres liens ici si nécessaire */}
+        <Link to="/" style={{ color: "#fff", textDecoration: "none" }}>
+          Films
+        </Link>
+      </div>
 
-          <Form className="d-flex align-items-center">
-            {/* 🔍 Search by title */}
-            <Form.Control
-              type="search"
-              placeholder="Search by title"
-              className="me-2"
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            {/* ⭐ Filter by rating */}
-            <Form.Select
-              className="me-2"
-              style={{ width: "160px" }}
-              onChange={(e) => setRating(Number(e.target.value))}
-            >
-              <option value="0">All ratings</option>
-              <option value="1">⭐ 1+</option>
-              <option value="2">⭐ 2+</option>
-              <option value="3">⭐ 3+</option>
-              <option value="4">⭐ 4+</option>
-              <option value="5">⭐ 5</option>
-            </Form.Select>
-
-            <Button variant="outline-success">Search</Button>
-          </Form>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+      {/* Recherche et filtre */}
+      <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+        <input
+          type="text"
+          placeholder="Rechercher un film..."
+          onChange={(e) => setSearch(e.target.value)}
+          style={{ padding: "5px", borderRadius: "4px", border: "none" }}
+        />
+        <select
+          value={rating}
+          onChange={(e) => setRating(Number(e.target.value))}
+          style={{ padding: "5px", borderRadius: "4px", border: "none" }}
+        >
+          <option value={0}>Tous</option>
+          <option value={1}>1 étoile et plus</option>
+          <option value={2}>2 étoiles et plus</option>
+          <option value={3}>3 étoiles et plus</option>
+          <option value={4}>4 étoiles et plus</option>
+          <option value={5}>5 étoiles</option>
+        </select>
+      </div>
+    </nav>
   );
 };
 
